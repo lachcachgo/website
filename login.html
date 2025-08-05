@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Lách Cách Gõ</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/LDrFrtJj/Flat-Style-Computer-Keyboard-Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-blue: #1E6A9C;
+            --primary-orange: #F39C12;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --bg-light: #f7fafc;
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-light); }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-primary-blue { color: var(--primary-blue); }
+        .bg-primary-orange { background-color: var(--primary-orange); }
+        .text-primary-orange { color: var(--primary-orange); }
+        .border-primary-orange { border-color: var(--primary-orange); }
+        .hover\:bg-primary-orange-dark:hover { background-color: #e8920a; }
+        .hover\:text-primary-orange:hover { color: var(--primary-orange); }
+        .ring-primary-orange:focus { ring-color: var(--primary-orange); }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fade-in-on-load { animation: fadeIn 0.6s ease-out forwards; }
+        
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        nav a { position: relative; transition: color 0.3s; }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 50%; transform: translateX(-50%);
+            background-color: var(--primary-orange); transition: width 0.3s;
+        }
+        nav a.active::after { width: 100%; }
+        
+        .auth-ui-container { transition: opacity 0.3s ease-in-out; }
+        body.auth-loading .auth-ui-container { opacity: 0; }
+    </style>
+</head>
+<body class="auth-loading">
+
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Header và Navigation -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex-shrink-0 flex items-center">
+                            <img src="https://i.ibb.co/G3V5SgGY/Flat-Style-Computer-Keyboard-Logo-1.png" alt="Lách Cách Gõ Logo" class="h-16 w-auto">
+                        </a>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4" id="nav-menu">
+                            <a href="index.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Trang chủ</a>
+                            <a href="truyen-ngan.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Ngắn</a>
+                            <a href="truyen-tap.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Tập</a>
+                            <a href="khoa-hoc.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Khoa Học</a>
+                            <a href="viet-lach.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Viết Lách</a>
+                            <a href="admin.html" id="admin-link" style="display: none;" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:text-primary-orange font-bold">Admin</a>
+                        </div>
+                    </div>
+                    <div class="hidden md:block auth-ui-container">
+                         <div id="auth-buttons" style="display: none;">
+                            <a href="login.html" class="transition-transform transform hover:scale-105 text-sm font-medium text-gray-700 hover:text-primary-orange mr-4">Đăng nhập</a>
+                            <a href="login.html" class="transition-transform transform hover:scale-105 bg-primary-orange text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary-orange-dark">Đăng ký</a>
+                         </div>
+                         <div id="user-info" class="hidden items-center">
+                            <span id="user-email" class="text-sm font-medium text-gray-700 mr-4"></span>
+                            <button id="logout-btn" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-300 transition-colors">Đăng xuất</button>
+                         </div>
+                    </div>
+                    <div class="-mr-2 flex md:hidden">
+                        <button id="mobile-menu-button" type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-orange" aria-controls="mobile-menu" aria-expanded="false">
+                            <span class="sr-only">Open main menu</span>
+                            <i data-lucide="menu" class="transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            <div class="md:hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="index.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Trang chủ</a>
+                    <a href="truyen-ngan.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Truyện Ngắn</a>
+                    <a href="truyen-tap.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Truyện Tập</a>
+                    <a href="khoa-hoc.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Khoa Học</a>
+                    <a href="viet-lach.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Viết Lách</a>
+                    <a href="admin.html" id="mobile-admin-link" style="display: none;" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-red-600 font-bold">Admin</a>
+                </div>
+                <div class="pt-4 pb-3 border-t border-gray-200 auth-ui-container">
+                     <div id="mobile-auth-buttons" class="px-2 space-y-1" style="display: none;">
+                        <a href="login.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700">Đăng nhập</a>
+                        <a href="login.html" class="block w-full text-left bg-primary-orange text-white mt-1 px-3 py-2 rounded-md text-base font-medium">Đăng ký</a>
+                    </div>
+                    <div id="mobile-user-info" class="hidden px-5 py-3">
+                         <span id="mobile-user-email" class="block text-base font-medium text-gray-800"></span>
+                         <button id="mobile-logout-btn" class="mt-2 w-full text-left bg-gray-200 text-gray-700 px-3 py-2 rounded-md text-base font-medium">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+            <div class="w-full max-w-md fade-in-on-load">
+                <!-- Login View -->
+                <div id="login-view">
+                    <div class="bg-white p-8 rounded-xl shadow-lg w-full">
+                        <h2 class="text-2xl font-bold text-center text-primary-blue mb-6">Đăng nhập</h2>
+                        <div class="space-y-4">
+                            <input id="login-email" type="email" placeholder="Email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-orange">
+                            <input id="login-password" type="password" placeholder="Mật khẩu" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-orange">
+                        </div>
+                        <a href="#" id="show-forgot-link" class="text-sm text-primary-blue hover:underline mt-2 block text-right">Quên mật khẩu?</a>
+                        <p id="login-error" class="text-red-500 text-sm mt-2 h-4 text-center"></p>
+                        <button id="login-btn" class="w-full bg-primary-orange text-white px-4 py-2 rounded-md font-semibold hover:bg-primary-orange-dark transition-colors mt-4">Đăng nhập</button>
+                        <div class="my-4 flex items-center">
+                            <hr class="w-full border-gray-300">
+                            <span class="px-2 text-gray-500 text-sm">hoặc</span>
+                            <hr class="w-full border-gray-300">
+                        </div>
+                        <button id="google-login-btn" class="w-full bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-md font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.519-3.487-11.187-8.264l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C42.022,35.244,44,30.036,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+                            Đăng nhập với Google
+                        </button>
+                        <p class="text-center mt-6 text-sm">
+                            Chưa có tài khoản? <a href="#" id="show-register-link" class="font-semibold text-primary-orange hover:underline">Đăng ký</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Register View -->
+                <div id="register-view" class="hidden">
+                     <div class="bg-white p-8 rounded-xl shadow-lg w-full">
+                        <h2 class="text-2xl font-bold text-center text-primary-blue mb-6">Đăng ký tài khoản</h2>
+                        <div class="space-y-4">
+                            <input id="register-email" type="email" placeholder="Email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-orange">
+                            <input id="register-password" type="password" placeholder="Mật khẩu" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-orange">
+                        </div>
+                        <p id="register-error" class="text-red-500 text-sm mt-2 h-4 text-center"></p>
+                        <button id="register-btn" class="w-full bg-primary-orange text-white px-4 py-2 rounded-md font-semibold hover:bg-primary-orange-dark transition-colors mt-4">Đăng ký</button>
+                        <p class="text-center mt-6 text-sm">
+                            Đã có tài khoản? <a href="#" id="show-login-link-from-register" class="font-semibold text-primary-orange hover:underline">Đăng nhập</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Forgot Password View -->
+                <div id="forgot-view" class="hidden">
+                    <div class="bg-white p-8 rounded-xl shadow-lg w-full">
+                        <h2 class="text-2xl font-bold text-center text-primary-blue mb-6">Quên mật khẩu</h2>
+                        <p class="text-center text-sm text-gray-600 mb-4">Nhập email của bạn để nhận liên kết khôi phục mật khẩu.</p>
+                        <input id="forgot-email" type="email" placeholder="Email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-orange">
+                        <p id="forgot-message" class="text-green-600 text-sm mt-2 h-4 text-center"></p>
+                        <button id="forgot-btn" class="w-full bg-primary-orange text-white px-4 py-2 rounded-md font-semibold hover:bg-primary-orange-dark transition-colors mt-4">Gửi liên kết</button>
+                        <p class="text-center mt-6 text-sm">
+                            <a href="#" id="show-login-link-from-forgot" class="font-semibold text-primary-orange hover:underline">Quay lại Đăng nhập</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bg-primary-blue text-white">
+            <div class="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <p class="font-bold text-xl">Lách Cách Gõ</p>
+                    <p class="mt-2 text-sm text-gray-300">© 2025 - Gõ nên từng thế giới.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHBrGv8iD9XcyEs2mHpIj_qRxGtvzxKI8",
+            authDomain: "lachcachgo-39db2.firebaseapp.com",
+            projectId: "lachcachgo-39db2",
+            storageBucket: "lachcachgo-39db2.appspot.com",
+            messagingSenderId: "76679758272",
+            appId: "1:76679758272:web:e35700ed37920f13368825"
+        };
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // --- UI Elements ---
+        const loginView = document.getElementById('login-view');
+        const registerView = document.getElementById('register-view');
+        const forgotView = document.getElementById('forgot-view');
+
+        // --- View Toggles ---
+        function showView(viewToShow) {
+            loginView.classList.add('hidden');
+            registerView.classList.add('hidden');
+            forgotView.classList.add('hidden');
+            viewToShow.classList.remove('hidden');
+        }
+
+        document.getElementById('show-register-link').addEventListener('click', (e) => { e.preventDefault(); showView(registerView); });
+        document.getElementById('show-forgot-link').addEventListener('click', (e) => { e.preventDefault(); showView(forgotView); });
+        document.getElementById('show-login-link-from-register').addEventListener('click', (e) => { e.preventDefault(); showView(loginView); });
+        document.getElementById('show-login-link-from-forgot').addEventListener('click', (e) => { e.preventDefault(); showView(loginView); });
+
+        // --- AUTH & UI LOGIC ---
+        function setupAuthUI() {
+            const logoutBtn = document.getElementById('logout-btn');
+            const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => signOut(auth));
+            if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', () => signOut(auth));
+
+            onAuthStateChanged(auth, user => {
+                // If user is already logged in on this page, redirect to home
+                if (user) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const adminEmail = 'lachcachgo.genzign@gmail.com';
+                const elements = {
+                    authButtons: document.getElementById('auth-buttons'),
+                    userInfo: document.getElementById('user-info'),
+                    userEmail: document.getElementById('user-email'),
+                    mobileAuthButtons: document.getElementById('mobile-auth-buttons'),
+                    mobileUserInfo: document.getElementById('mobile-user-info'),
+                    mobileUserEmail: document.getElementById('mobile-user-email'),
+                    adminLink: document.getElementById('admin-link'),
+                    mobileAdminLink: document.getElementById('mobile-admin-link')
+                };
+
+                // This part is for the header, which might not be fully interactive on the login page itself
+                // but keeps the code consistent.
+                if (elements.authButtons) elements.authButtons.style.display = 'block';
+                if (elements.userInfo) elements.userInfo.style.display = 'none';
+                if (elements.mobileAuthButtons) elements.mobileAuthButtons.style.display = 'block';
+                if (elements.mobileUserInfo) elements.mobileUserInfo.style.display = 'none';
+                if (elements.adminLink) elements.adminLink.style.display = 'none';
+                if (elements.mobileAdminLink) elements.mobileAdminLink.style.display = 'none';
+                
+                document.body.classList.remove('auth-loading');
+            });
+        }
+
+        // --- AUTH ACTIONS ---
+        // Email/Pass Login
+        const loginBtn = document.getElementById('login-btn');
+        const loginEmail = document.getElementById('login-email');
+        const loginPassword = document.getElementById('login-password');
+        const loginError = document.getElementById('login-error');
+        loginBtn.addEventListener('click', () => {
+            signInWithEmailAndPassword(auth, loginEmail.value, loginPassword.value)
+                .then((userCredential) => {
+                    // Success is handled by onAuthStateChanged redirect
+                })
+                .catch((error) => {
+                    loginError.textContent = 'Email hoặc mật khẩu không đúng.';
+                });
+        });
+
+        // Google Login
+        const googleLoginBtn = document.getElementById('google-login-btn');
+        googleLoginBtn.addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider)
+                .then((result) => {
+                    // Success is handled by onAuthStateChanged redirect
+                }).catch((error) => {
+                    loginError.textContent = 'Lỗi đăng nhập với Google.';
+                });
+        });
+
+        // Registration
+        const registerBtn = document.getElementById('register-btn');
+        const registerEmail = document.getElementById('register-email');
+        const registerPassword = document.getElementById('register-password');
+        const registerError = document.getElementById('register-error');
+        registerBtn.addEventListener('click', () => {
+            createUserWithEmailAndPassword(auth, registerEmail.value, registerPassword.value)
+                .then((userCredential) => {
+                    // Success is handled by onAuthStateChanged redirect
+                })
+                .catch((error) => {
+                    registerError.textContent = 'Email không hợp lệ hoặc đã tồn tại.';
+                });
+        });
+
+        // Forgot Password
+        const forgotBtn = document.getElementById('forgot-btn');
+        const forgotEmail = document.getElementById('forgot-email');
+        const forgotMessage = document.getElementById('forgot-message');
+        forgotBtn.addEventListener('click', () => {
+            sendPasswordResetEmail(auth, forgotEmail.value)
+                .then(() => {
+                    forgotMessage.textContent = 'Đã gửi liên kết khôi phục! Vui lòng kiểm tra email.';
+                    forgotMessage.classList.remove('text-red-500');
+                    forgotMessage.classList.add('text-green-600');
+                })
+                .catch((error) => {
+                    forgotMessage.textContent = 'Email không tồn tại.';
+                    forgotMessage.classList.remove('text-green-600');
+                    forgotMessage.classList.add('text-red-500');
+                });
+        });
+
+
+        // --- PAGE INITIALIZATION ---
+        function initPage() {
+            lucide.createIcons();
+            setupAuthUI();
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                mobileMenuButton.setAttribute('aria-expanded', isOpen);
+            });
+        }
+
+        initPage();
+    </script>
+</body>
+</html>

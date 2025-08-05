@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Lách Cách Gõ">
+    <meta property="og:description" content="Gõ nên từng thế giới.">
+    <meta property="og:image" content="https://i.ibb.co/G3V5SgGY/Flat-Style-Computer-Keyboard-Logo-1.png">
+    <meta property="og:url" content=""> <!-- Will be updated by JS -->
+    <meta property="og:type" content="article">
+
+    <title>Bài viết - Lách Cách Gõ</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/LDrFrtJj/Flat-Style-Computer-Keyboard-Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-blue: #1E6A9C;
+            --primary-orange: #F39C12;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --bg-light: #f7fafc;
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-light); }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-primary-blue { color: var(--primary-blue); }
+        .bg-primary-orange { background-color: var(--primary-orange); }
+        .text-primary-orange { color: var(--primary-orange); }
+        .border-primary-orange { border-color: var(--primary-orange); }
+        .hover\:bg-primary-orange-dark:hover { background-color: #e8920a; }
+        .hover\:text-primary-orange:hover { color: var(--primary-orange); }
+        .ring-primary-orange:focus { ring-color: var(--primary-orange); }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fade-in-on-load { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0) !important;
+        }
+        
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        nav a { position: relative; transition: color 0.3s; }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 50%; transform: translateX(-50%);
+            background-color: var(--primary-orange); transition: width 0.3s;
+        }
+        nav a.active::after { width: 100%; }
+        
+        .auth-ui-container {
+            transition: opacity 0.3s ease-in-out;
+        }
+        body.auth-loading .auth-ui-container {
+            opacity: 0;
+        }
+
+        /* Styling for post content rendered from HTML */
+        .post-content-body h1, .post-content-body h2, .post-content-body h3 {
+            color: var(--primary-blue);
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            font-weight: 700;
+        }
+        .post-content-body p {
+            margin-bottom: 1em;
+            line-height: 1.7;
+        }
+        .post-content-body a {
+            color: var(--primary-orange);
+            text-decoration: underline;
+        }
+        .post-content-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin: 2em auto;
+            display: block;
+        }
+        .post-content-body blockquote {
+            border-left: 4px solid var(--primary-orange);
+            padding-left: 1rem;
+            margin: 1.5em 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body class="auth-loading">
+
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex-shrink-0 flex items-center">
+                            <img src="https://i.ibb.co/G3V5SgGY/Flat-Style-Computer-Keyboard-Logo-1.png" alt="Lách Cách Gõ Logo" class="h-16 w-auto">
+                        </a>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4" id="nav-menu">
+                            <a href="index.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Trang chủ</a>
+                            <a href="truyen-ngan.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Ngắn</a>
+                            <a href="truyen-tap.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Tập</a>
+                            <a href="khoa-hoc.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Khoa Học</a>
+                            <a href="viet-lach.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Viết Lách</a>
+                            <a href="admin.html" id="admin-link" style="display: none;" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:text-primary-orange font-bold">Admin</a>
+                        </div>
+                    </div>
+                    <div class="hidden md:block auth-ui-container">
+                         <div id="auth-buttons" style="display: none;">
+                            <a href="login.html" class="transition-transform transform hover:scale-105 text-sm font-medium text-gray-700 hover:text-primary-orange mr-4">Đăng nhập</a>
+                            <a href="login.html" class="transition-transform transform hover:scale-105 bg-primary-orange text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary-orange-dark">Đăng ký</a>
+                         </div>
+                         <div id="user-info" class="hidden items-center">
+                            <span id="user-email" class="text-sm font-medium text-gray-700 mr-4"></span>
+                            <button id="logout-btn" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-300 transition-colors">Đăng xuất</button>
+                         </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+            <!-- Content will be rendered here -->
+        </main>
+
+        <footer class="bg-primary-blue text-white">
+            <div class="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <p class="font-bold text-xl">Lách Cách Gõ</p>
+                    <p class="mt-2 text-sm text-gray-300">© 2025 - Gõ nên từng thế giới.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHBrGv8iD9XcyEs2mHpIj_qRxGtvzxKI8",
+            authDomain: "lachcachgo-39db2.firebaseapp.com",
+            projectId: "lachcachgo-39db2",
+            storageBucket: "lachcachgo-39db2.appspot.com",
+            messagingSenderId: "76679758272",
+            appId: "1:76679758272:web:e35700ed37920f13368825"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        let allPosts = [];
+        const mainContent = document.getElementById('main-content');
+
+        function updateMetaTags(post) {
+            document.title = `${post.title} - Lách Cách Gõ`;
+            document.querySelector('meta[property="og:title"]').setAttribute('content', post.title);
+            document.querySelector('meta[property="og:description"]').setAttribute('content', post.excerpt);
+            document.querySelector('meta[property="og:image"]').setAttribute('content', post.image || 'https://i.ibb.co/G3V5SgGY/Flat-Style-Computer-Keyboard-Logo-1.png');
+            document.querySelector('meta[property="og:url"]').setAttribute('content', window.location.href);
+        }
+
+        async function fetchAllPosts() {
+            if (allPosts.length > 0) return;
+            try {
+                const querySnapshot = await getDocs(collection(db, "posts"));
+                allPosts = querySnapshot.docs.map(doc => ({ 
+                    id: doc.id, 
+                    ...doc.data(),
+                    createdAt: doc.data().createdAt?.toDate ? doc.data().createdAt.toDate() : new Date() 
+                }));
+            } catch (error) {
+                console.error("Error fetching posts: ", error);
+                mainContent.innerHTML = `<p class="text-center text-red-500">Lỗi khi tải danh sách bài viết.</p>`;
+            }
+        }
+
+        const renderSuggestionCard = (post) => `
+            <a href="post.html?slug=${post.slug}" class="block group bg-white rounded-lg shadow-md overflow-hidden transition-shadow duration-300 hover:shadow-lg">
+                <div class="relative pb-[56.25%] bg-gray-200">
+                    <img class="absolute h-full w-full object-cover" src="${post.image || 'https://placehold.co/600x400/cccccc/ffffff?text=Lách+Cách+Gõ'}" alt="${post.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Image+Error';">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-md font-bold text-primary-blue group-hover:text-primary-orange transition-colors line-clamp-2">${post.title}</h3>
+                </div>
+            </a>
+        `;
+
+        const renderPage = (htmlContent) => {
+            mainContent.innerHTML = htmlContent;
+            mainContent.classList.remove('fade-in-on-load');
+            void mainContent.offsetWidth;
+            mainContent.classList.add('fade-in-on-load');
+        };
+
+        function formatDate(date) {
+            if (!date || !(date instanceof Date)) return '';
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Intl.DateTimeFormat('vi-VN', options).format(date);
+        }
+
+        async function renderPostPage(slug) {
+            await fetchAllPosts(); 
+            
+            const post = allPosts.find(p => p.slug === slug);
+            if (!post) {
+                renderPage('<p class="text-center">Không tìm thấy bài viết hoặc bài viết đã bị xóa.</p>');
+                return;
+            }
+
+            updateMetaTags(post);
+
+            let suggestionsHTML = '';
+            let suggestionTitle = "Bài viết khác";
+            let suggestions = [];
+
+            if (post.category === 'truyen-tap' && post.seriesId && post.episode) {
+                const nextEpisode = allPosts.find(p => p.seriesId === post.seriesId && p.episode === post.episode + 1);
+                if (nextEpisode) {
+                    suggestionTitle = "Tập tiếp theo";
+                    suggestions.push(nextEpisode);
+                }
+            } else {
+                suggestions = allPosts.filter(p => p.category === post.category && p.slug !== post.slug).slice(0, 2);
+                
+                if (suggestions.length === 0 && (post.category === 'khoa-hoc' || post.category === 'viet-lach')) {
+                    suggestionTitle = "Bài viết mới nhất";
+                    suggestions = allPosts
+                        .filter(p => p.slug !== post.slug)
+                        .sort((a, b) => b.createdAt - a.createdAt)
+                        .slice(0, 2);
+                }
+            }
+
+            if(suggestions.length > 0) {
+                suggestionsHTML = `<h3 class="text-xl font-bold text-primary-blue mb-4">${suggestionTitle}</h3><div class="space-y-4">${suggestions.map(renderSuggestionCard).join('')}</div>`;
+            }
+
+            const hasSidebar = suggestionsHTML.trim() !== '';
+            const formattedDate = formatDate(post.createdAt);
+
+            const html = `
+                <div class="max-w-6xl mx-auto">
+                    <div class="${hasSidebar ? 'lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-12' : 'flex justify-center'}">
+                        <div class="${hasSidebar ? 'lg:col-span-2' : 'w-full max-w-4xl'}">
+                            <article class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                                <div>
+                                    <h1 class="text-3xl md:text-4xl font-bold text-primary-blue leading-tight">${post.title}</h1>
+                                    <div class="mt-4 text-sm text-gray-500 flex items-center space-x-4 flex-wrap">
+                                        <span>Tác giả: <strong class="text-gray-700">${post.author || 'Ẩn danh'}</strong></span>
+                                        <span>&bull;</span>
+                                        <span>${post.readTime || ''}</span>
+                                        ${formattedDate ? `<span>&bull;</span><span>${formattedDate}</span>` : ''}
+                                    </div>
+                                </div>
+                                <hr class="my-6 border-gray-200">
+                                <div class="post-content-body text-text-light text-lg">
+                                    ${post.content}
+                                </div>
+                            </article>
+                        </div>
+                        ${hasSidebar ? `
+                        <aside class="mt-8 lg:mt-0">
+                            <div class="sticky top-24">${suggestionsHTML}</div>
+                        </aside>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            renderPage(html);
+        }
+
+        // --- AUTH & UI LOGIC (Simplified for post page) ---
+        onAuthStateChanged(auth, user => {
+            document.body.classList.remove('auth-loading');
+        });
+
+        // --- PAGE INITIALIZATION ---
+        async function initPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const postSlug = urlParams.get('slug');
+
+            if (!postSlug) {
+                mainContent.innerHTML = '<p class="text-center">Không tìm thấy bài viết.</p>';
+                return;
+            }
+            
+            mainContent.innerHTML = '<p class="text-center">Đang tải bài viết...</p>';
+            await renderPostPage(postSlug);
+        }
+
+        initPage();
+    </script>
+</body>
+</html>

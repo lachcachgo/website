@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khoa Học - Lách Cách Gõ</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/LDrFrtJj/Flat-Style-Computer-Keyboard-Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-blue: #1E6A9C;
+            --primary-orange: #F39C12;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --bg-light: #f7fafc;
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-light); }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-primary-blue { color: var(--primary-blue); }
+        .bg-primary-orange { background-color: var(--primary-orange); }
+        .text-primary-orange { color: var(--primary-orange); }
+        .border-primary-orange { border-color: var(--primary-orange); }
+        .hover\:bg-primary-orange-dark:hover { background-color: #e8920a; }
+        .hover\:text-primary-orange:hover { color: var(--primary-orange); }
+        .ring-primary-orange:focus { ring-color: var(--primary-orange); }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fade-in-on-load { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0) !important;
+        }
+        
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        nav a { position: relative; transition: color 0.3s; }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 50%; transform: translateX(-50%);
+            background-color: var(--primary-orange); transition: width 0.3s;
+        }
+        nav a.active::after { width: 100%; }
+        
+        .auth-ui-container {
+            transition: opacity 0.3s ease-in-out;
+        }
+        body.auth-loading .auth-ui-container {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="auth-loading">
+
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Header và Navigation -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex-shrink-0 flex items-center">
+                            <img src="https://i.ibb.co/G3V5SgGY/Flat-Style-Computer-Keyboard-Logo-1.png" alt="Lách Cách Gõ Logo" class="h-16 w-auto">
+                        </a>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4" id="nav-menu">
+                            <a href="index.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Trang chủ</a>
+                            <a href="truyen-ngan.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Ngắn</a>
+                            <a href="truyen-tap.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Truyện Tập</a>
+                            <a href="khoa-hoc.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Khoa Học</a>
+                            <a href="viet-lach.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary-orange">Viết Lách</a>
+                            <a href="admin.html" id="admin-link" style="display: none;" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:text-primary-orange font-bold">Admin</a>
+                        </div>
+                    </div>
+                    <div class="hidden md:block auth-ui-container">
+                         <div id="auth-buttons" style="display: none;">
+                            <a href="login.html" class="transition-transform transform hover:scale-105 text-sm font-medium text-gray-700 hover:text-primary-orange mr-4">Đăng nhập</a>
+                            <a href="login.html" class="transition-transform transform hover:scale-105 bg-primary-orange text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary-orange-dark">Đăng ký</a>
+                         </div>
+                         <div id="user-info" class="hidden items-center">
+                            <span id="user-email" class="text-sm font-medium text-gray-700 mr-4"></span>
+                            <button id="logout-btn" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-300 transition-colors">Đăng xuất</button>
+                         </div>
+                    </div>
+                    <div class="-mr-2 flex md:hidden">
+                        <button id="mobile-menu-button" type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-orange" aria-controls="mobile-menu" aria-expanded="false">
+                            <span class="sr-only">Open main menu</span>
+                            <i data-lucide="menu" class="transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            <div class="md:hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="index.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Trang chủ</a>
+                    <a href="truyen-ngan.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Truyện Ngắn</a>
+                    <a href="truyen-tap.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Truyện Tập</a>
+                    <a href="khoa-hoc.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Khoa Học</a>
+                    <a href="viet-lach.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700">Viết Lách</a>
+                    <a href="admin.html" id="mobile-admin-link" style="display: none;" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-red-600 font-bold">Admin</a>
+                </div>
+                <div class="pt-4 pb-3 border-t border-gray-200 auth-ui-container">
+                     <div id="mobile-auth-buttons" class="px-2 space-y-1" style="display: none;">
+                        <a href="login.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700">Đăng nhập</a>
+                        <a href="login.html" class="block w-full text-left bg-primary-orange text-white mt-1 px-3 py-2 rounded-md text-base font-medium">Đăng ký</a>
+                    </div>
+                    <div id="mobile-user-info" class="hidden px-5 py-3">
+                         <span id="mobile-user-email" class="block text-base font-medium text-gray-800"></span>
+                         <button id="mobile-logout-btn" class="mt-2 w-full text-left bg-gray-200 text-gray-700 px-3 py-2 rounded-md text-base font-medium">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+            <!-- Nội dung sẽ được render ở đây bằng JS -->
+        </main>
+
+        <footer class="bg-primary-blue text-white">
+            <div class="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <p class="font-bold text-xl">Lách Cách Gõ</p>
+                    <p class="mt-2 text-sm text-gray-300">© 2025 - Gõ nên từng thế giới.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHBrGv8iD9XcyEs2mHpIj_qRxGtvzxKI8",
+            authDomain: "lachcachgo-39db2.firebaseapp.com",
+            projectId: "lachcachgo-39db2",
+            storageBucket: "lachcachgo-39db2.appspot.com",
+            messagingSenderId: "76679758272",
+            appId: "1:76679758272:web:e35700ed37920f13368825"
+        };
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // --- Global State & UI Elements ---
+        let allPosts = [];
+        const mainContent = document.getElementById('main-content');
+        
+        // --- Animation Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        function observeElements() {
+             const elements = document.querySelectorAll('.animate-on-scroll');
+             elements.forEach((el, index) => {
+                el.style.transitionDelay = `${index * 50}ms`;
+                el.style.transform = 'translateY(20px)';
+                observer.observe(el);
+             });
+        }
+
+        // --- Firebase Data Fetching ---
+        async function fetchAllPosts() {
+            if (allPosts.length > 0) return;
+            try {
+                const querySnapshot = await getDocs(collection(db, "posts"));
+                allPosts = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            } catch (error) {
+                console.error("Error fetching posts: ", error);
+                 const container = document.getElementById('posts-container');
+                if (container) {
+                    container.innerHTML = `<p class="text-center text-red-500">Lỗi khi tải bài viết. Vui lòng thử lại sau.</p>`;
+                }
+            }
+        }
+
+        // --- RENDER FUNCTIONS ---
+        const renderCategoryPostCard = (post) => `
+            <div class="animate-on-scroll flex flex-col md:flex-row bg-white rounded-lg shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+                <!-- Image -->
+                <div class="md:w-2/5 xl:w-1/3">
+                    <a href="post.html?slug=${post.slug}" class="block h-full">
+                        <img src="${post.image || 'https://placehold.co/600x400/1E6A9C/FFFFFF?text=Ảnh+bìa'}" alt="${post.title}" class="h-full w-full object-cover">
+                    </a>
+                </div>
+                <!-- Content -->
+                <div class="md:w-3/5 xl:w-2/3 p-6 flex flex-col">
+                    <div>
+                        <h2 class="text-2xl font-bold text-primary-blue mb-2 hover:text-primary-orange transition-colors">
+                            <a href="post.html?slug=${post.slug}">${post.title}</a>
+                        </h2>
+                        <p class="text-text-light mb-4 line-clamp-3">${post.excerpt}</p>
+                    </div>
+                    <div class="mt-auto pt-4">
+                        <a href="post.html?slug=${post.slug}" class="inline-block bg-primary-orange text-white px-6 py-2 rounded-md text-sm font-semibold hover:bg-primary-orange-dark transition-all transform hover:scale-105">
+                            Đọc tiếp
+                            <i data-lucide="arrow-right" class="inline-block w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        const renderCategoryPageLayout = (categoryName) => {
+            const html = `
+                <section>
+                    <h1 class="text-3xl font-bold text-primary-blue border-l-4 border-primary-orange pl-4 mb-8 animate-on-scroll">${categoryName}</h1>
+                    <div id="posts-container" class="space-y-8">
+                        <p class="text-center">Đang tải bài viết...</p>
+                    </div>
+                </section>
+            `;
+            mainContent.innerHTML = html;
+            mainContent.classList.remove('fade-in-on-load');
+            void mainContent.offsetWidth;
+            mainContent.classList.add('fade-in-on-load');
+            observeElements();
+        };
+
+        const renderCategoryPosts = (posts) => {
+            const container = document.getElementById('posts-container');
+            if (!container) return;
+
+            if (posts.length > 0) {
+                container.innerHTML = posts.map(renderCategoryPostCard).join('');
+            } else {
+                container.innerHTML = '<p class="animate-on-scroll text-center">Chưa có bài viết nào trong chuyên mục này.</p>';
+            }
+            observeElements();
+            lucide.createIcons();
+        };
+
+        // --- AUTH & UI LOGIC ---
+        function setupAuthUI() {
+            const logoutBtn = document.getElementById('logout-btn');
+            const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => signOut(auth));
+            if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', () => signOut(auth));
+
+            onAuthStateChanged(auth, user => {
+                const adminEmail = 'lachcachgo.genzign@gmail.com';
+                const elements = {
+                    authButtons: document.getElementById('auth-buttons'),
+                    userInfo: document.getElementById('user-info'),
+                    userEmail: document.getElementById('user-email'),
+                    mobileAuthButtons: document.getElementById('mobile-auth-buttons'),
+                    mobileUserInfo: document.getElementById('mobile-user-info'),
+                    mobileUserEmail: document.getElementById('mobile-user-email'),
+                    adminLink: document.getElementById('admin-link'),
+                    mobileAdminLink: document.getElementById('mobile-admin-link')
+                };
+
+                if (user) {
+                    if (elements.userInfo) elements.userInfo.style.display = 'flex';
+                    if (elements.userEmail) elements.userEmail.textContent = user.email;
+                    if (elements.mobileUserInfo) elements.mobileUserInfo.style.display = 'block';
+                    if (elements.mobileUserEmail) elements.mobileUserEmail.textContent = user.email;
+                    if (elements.authButtons) elements.authButtons.style.display = 'none';
+                    if (elements.mobileAuthButtons) elements.mobileAuthButtons.style.display = 'none';
+
+                    if (user.email === adminEmail) {
+                        if (elements.adminLink) elements.adminLink.style.display = 'block';
+                        if (elements.mobileAdminLink) elements.mobileAdminLink.style.display = 'block';
+                    } else {
+                        if (elements.adminLink) elements.adminLink.style.display = 'none';
+                        if (elements.mobileAdminLink) elements.mobileAdminLink.style.display = 'none';
+                    }
+                } else {
+                    if (elements.authButtons) elements.authButtons.style.display = 'block';
+                    if (elements.mobileAuthButtons) elements.mobileAuthButtons.style.display = 'block';
+                    if (elements.userInfo) elements.userInfo.style.display = 'none';
+                    if (elements.mobileUserInfo) elements.mobileUserInfo.style.display = 'none';
+                    if (elements.adminLink) elements.adminLink.style.display = 'none';
+                    if (elements.mobileAdminLink) elements.mobileAdminLink.style.display = 'none';
+                }
+                document.body.classList.remove('auth-loading');
+            });
+        }
+
+        // --- PAGE INITIALIZATION ---
+        async function initPage() {
+            lucide.createIcons();
+            setupAuthUI();
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                mobileMenuButton.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Highlight active nav link
+            const currentPage = window.location.pathname.substring(window.location.pathname.lastIndexOf('/') + 1);
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active', 'text-primary-orange');
+                }
+            });
+
+            // Render layout first, then fetch and render posts
+            renderCategoryPageLayout('Khoa Học');
+            await fetchAllPosts();
+            const sciencePosts = allPosts.filter(p => p.category === 'khoa-hoc');
+            renderCategoryPosts(sciencePosts);
+        }
+
+        initPage();
+    </script>
+</body>
+</html>
